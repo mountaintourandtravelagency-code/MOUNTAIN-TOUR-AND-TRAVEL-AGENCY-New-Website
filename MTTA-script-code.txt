@@ -1,0 +1,33 @@
+const menuButton = document.querySelector('.menu-toggle');
+const nav = document.querySelector('.nav');
+menuButton.addEventListener('click', () => {
+  const open = nav.classList.toggle('open');
+  menuButton.setAttribute('aria-expanded', String(open));
+});
+document.querySelectorAll('.nav a').forEach(link => link.addEventListener('click', () => nav.classList.remove('open')));
+
+let language = 'en';
+document.getElementById('languageToggle').addEventListener('click', () => {
+  language = language === 'en' ? 'as' : 'en';
+  document.documentElement.lang = language === 'as' ? 'as' : 'en';
+  document.querySelectorAll('[data-en][data-as]').forEach(el => {
+    el.textContent = el.dataset[language];
+  });
+  document.getElementById('languageToggle').textContent = language === 'en' ? 'অসমীয়া' : 'English';
+});
+
+document.getElementById('tripForm').addEventListener('submit', event => {
+  event.preventDefault();
+  const data = new FormData(event.currentTarget);
+  const message = [
+    'Hello MTTA, I would like to enquire about a trip.',
+    `Name: ${data.get('name')}`,
+    `Phone: ${data.get('phone')}`,
+    `Destination: ${data.get('destination') || 'Not specified'}`,
+    `Travel date: ${data.get('date') || 'Flexible'}`,
+    `Travellers: ${data.get('travellers') || 'Not specified'}`,
+    `Message: ${data.get('message') || 'Please contact me.'}`
+  ].join('\n');
+  window.open(`https://wa.me/919954706995?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+});
+document.getElementById('year').textContent = new Date().getFullYear();
