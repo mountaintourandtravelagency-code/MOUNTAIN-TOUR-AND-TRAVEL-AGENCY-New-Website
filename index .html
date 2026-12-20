@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Mountain Tour & Travel Agency - Premium travel experiences across Northeast India, Bhutan and beyond.">
+  <meta name="theme-color" content="#10251c">
   <title>Mountain Tour & Travel Agency | MTTA</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -20,7 +21,7 @@
     </div>
   </a>
 
-  <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+  <button class="menu-toggle" onclick="toggleMenu()" aria-label="Open menu">☰</button>
 
   <nav class="nav" id="mainNav">
     <a href="#home">Home</a>
@@ -34,6 +35,8 @@
 
 <main>
 
+<!-- HERO -->
+
 <section class="hero" id="home">
   <div class="hero-shade"></div>
   <div class="hero-content">
@@ -46,17 +49,21 @@
     </p>
     <div class="hero-actions">
       <a class="btn btn-gold" href="#packages">Explore Packages</a>
-      <a class="btn btn-outline" href="https://wa.me/916002389420">Book on WhatsApp</a>
+      <a class="btn btn-outline" href="https://wa.me/916002389420" target="_blank" rel="noopener">Book on WhatsApp</a>
     </div>
   </div>
   <div class="hero-note">TRAVEL • EXPLORE • EXPERIENCE</div>
 </section>
+
+<!-- TRUST -->
 
 <section class="trust-strip">
   <div><strong>Premium Travel</strong><span>Comfort & Experience</span></div>
   <div><strong>Northeast India</strong><span>Local Destination Expertise</span></div>
   <div><strong>Complete Solutions</strong><span>One Agency, Every Journey</span></div>
 </section>
+
+<!-- ABOUT -->
 
 <section class="section" id="about">
   <div class="intro">
@@ -87,6 +94,8 @@
     </article>
   </div>
 </section>
+
+<!-- SERVICES -->
 
 <section class="section services-section" id="services">
   <div class="intro">
@@ -172,6 +181,8 @@
   </div>
 </section>
 
+<!-- DESTINATIONS -->
+
 <section class="section destinations" id="destinations">
   <div class="section-heading">
     <div>
@@ -182,6 +193,7 @@
   </div>
 
   <div class="destination-grid">
+
     <article class="destination-card dest-tawang">
       <div><span>ARUNACHAL PRADESH</span><h3>Tawang</h3><p>Mountains, monasteries and adventure.</p><a href="https://wa.me/916002389420?text=Tawang%20Tour">Explore →</a></div>
     </article>
@@ -205,8 +217,11 @@
     <article class="destination-card dest-manali">
       <div><span>HIMACHAL PRADESH</span><h3>Manali</h3><p>Snow mountains and adventure holidays.</p><a href="https://wa.me/916002389420?text=Manali%20Tour">Explore →</a></div>
     </article>
+
   </div>
 </section>
+
+<!-- PACKAGES -->
 
 <section class="section" id="packages">
   <div class="intro">
@@ -239,6 +254,8 @@
   </div>
 </section>
 
+<!-- PARTNERSHIP -->
+
 <section class="partner-band">
   <div>
     <span class="section-label">GROW WITH MTTA</span>
@@ -248,7 +265,10 @@
   <a class="btn btn-gold" href="https://wa.me/916002389420?text=I%20am%20interested%20in%20MTTA%20Partnership">Partner With Us</a>
 </section>
 
+<!-- CONTACT AND BOOKING -->
+
 <section class="section contact" id="contact">
+
   <div class="contact-copy">
     <span class="section-label">GET IN TOUCH</span>
     <h2>Let's Plan Your Journey</h2>
@@ -258,32 +278,42 @@
     <p>Phone: 9954706995</p>
     <p>WhatsApp Booking: +91 60023 89420</p>
     <p>Email: mountaintourandtravelagency@gmail.com</p>
-    <a class="btn btn-gold" href="https://wa.me/916002389420">Chat on WhatsApp</a>
+    <a class="btn btn-gold" href="https://wa.me/916002389420" target="_blank" rel="noopener">Chat on WhatsApp</a>
   </div>
 
-  onsubmit="sendBooking(event)"
+  <form class="trip-form" onsubmit="sendBooking(event)">
     <h3>Travel Enquiry</h3>
+
     <label>Your Name
       <input type="text" id="customerName" placeholder="Enter your name" required>
     </label>
+
     <label>Mobile Number
       <input type="tel" id="customerPhone" placeholder="Enter mobile number" required>
     </label>
+
     <label>Destination
       <input type="text" id="customerDestination" placeholder="Where do you want to go?" required>
     </label>
+
     <label>Travel Date
       <input type="date" id="travelDate" required>
     </label>
+
     <label>Message
       <textarea id="customerMessage" rows="4" placeholder="Tell us about your trip"></textarea>
     </label>
-    <button class="btn btn-gold" type="submit">Send Enquiry on WhatsApp</button>
-    <small>Your enquiry will open in WhatsApp for submission.</small>
+
+    <button class="btn btn-gold" type="submit">Submit Booking</button>
+
+    <small>Your booking will be registered securely with MTTA.</small>
   </form>
+
 </section>
 
 </main>
+
+<!-- FOOTER -->
 
 <footer>
   <div>
@@ -296,7 +326,10 @@
 
 <a class="floating-whatsapp" href="https://wa.me/916002389420" target="_blank" rel="noopener">WhatsApp Us</a>
 
+<!-- SCRIPTS -->
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="script.js"></script>
+
 </body>
 </html>
