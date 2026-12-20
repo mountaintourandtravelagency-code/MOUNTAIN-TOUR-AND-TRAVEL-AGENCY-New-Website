@@ -36,7 +36,6 @@
 <main>
 
 <!-- HERO -->
-
 <section class="hero" id="home">
   <div class="hero-shade"></div>
   <div class="hero-content">
@@ -56,7 +55,6 @@
 </section>
 
 <!-- TRUST -->
-
 <section class="trust-strip">
   <div><strong>Premium Travel</strong><span>Comfort & Experience</span></div>
   <div><strong>Northeast India</strong><span>Local Destination Expertise</span></div>
@@ -64,7 +62,6 @@
 </section>
 
 <!-- ABOUT -->
-
 <section class="section" id="about">
   <div class="intro">
     <span class="section-label">WELCOME TO MTTA</span>
@@ -96,7 +93,6 @@
 </section>
 
 <!-- SERVICES -->
-
 <section class="section services-section" id="services">
   <div class="intro">
     <span class="section-label">WHAT WE OFFER</span>
@@ -182,7 +178,6 @@
 </section>
 
 <!-- DESTINATIONS -->
-
 <section class="section destinations" id="destinations">
   <div class="section-heading">
     <div>
@@ -222,7 +217,6 @@
 </section>
 
 <!-- PACKAGES -->
-
 <section class="section" id="packages">
   <div class="intro">
     <span class="section-label">TRAVEL WITH MTTA</span>
@@ -255,7 +249,6 @@
 </section>
 
 <!-- PARTNERSHIP -->
-
 <section class="partner-band">
   <div>
     <span class="section-label">GROW WITH MTTA</span>
@@ -266,7 +259,6 @@
 </section>
 
 <!-- CONTACT AND BOOKING -->
-
 <section class="section contact" id="contact">
 
   <div class="contact-copy">
@@ -300,13 +292,20 @@
       <input type="date" id="travelDate" required>
     </label>
 
+    <label>Number of Travellers
+      <input type="number" id="travellers" min="1" value="1" required>
+    </label>
+
     <label>Message
       <textarea id="customerMessage" rows="4" placeholder="Tell us about your trip"></textarea>
     </label>
 
     <button class="btn btn-gold" type="submit">Submit Booking</button>
 
-    <small>Your booking will be registered securely with MTTA.</small>
+    <small>
+      Your enquiry will be registered with MTTA.
+      Booking details will also be sent through WhatsApp.
+    </small>
   </form>
 
 </section>
@@ -314,7 +313,6 @@
 </main>
 
 <!-- FOOTER -->
-
 <footer>
   <div>
     <strong>MOUNTAIN TOUR & TRAVEL AGENCY</strong>
@@ -327,7 +325,6 @@
 <a class="floating-whatsapp" href="https://wa.me/916002389420" target="_blank" rel="noopener">WhatsApp Us</a>
 
 <!-- SCRIPTS -->
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="script.js"></script>
 
