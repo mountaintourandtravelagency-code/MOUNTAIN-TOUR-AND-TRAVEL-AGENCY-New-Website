@@ -1,76 +1,40 @@
 
-const SUPABASE_URL = 'https://mqdfkdgmoefcfcmncdhc.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_NcZ6EpGFV3DxB3MxobPBFA_eFN9IpUo';
+// MTTA MOBILE MENU
 
-const form = document.getElementById('bookingForm');
-const message = document.getElementById('bookingMessage');
+function toggleMenu() {
+  const nav = document.getElementById("mainNav");
+  nav.classList.toggle("open");
+}
 
-document.getElementById('year').textContent = new Date().getFullYear();
+// CLOSE MOBILE MENU AFTER CLICK
 
-const menuButton = document.getElementById('menuBtn');
-const nav = document.getElementById('nav');
-
-menuButton.addEventListener('click', () => {
-  nav.classList.toggle('open');
+document.querySelectorAll("#mainNav a").forEach(function(link) {
+  link.addEventListener("click", function() {
+    document.getElementById("mainNav").classList.remove("open");
+  });
 });
 
-nav.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => nav.classList.remove('open'));
-});
+// WHATSAPP TRAVEL ENQUIRY
 
-const dateInput = form.querySelector('[name="travel_date"]');
-const today = new Date();
-dateInput.min = new Date(
-  today.getTime() - today.getTimezoneOffset() * 60000
-).toISOString().slice(0, 10);
-
-form.addEventListener('submit', async function(event) {
+function sendBooking(event) {
   event.preventDefault();
 
-  const data = Object.fromEntries(new FormData(form).entries());
-  data.guests = Number(data.guests);
-  data.customer_name = data.customer_name.trim();
-  data.mobile = data.mobile.trim();
-  data.email = data.email.trim() || null;
+  const name = document.getElementById("customerName").value.trim();
+  const phone = document.getElementById("customerPhone").value.trim();
+  const destination = document.getElementById("customerDestination").value.trim();
+  const date = document.getElementById("travelDate").value;
+  const message = document.getElementById("customerMessage").value.trim();
 
-  const button = form.querySelector('button[type="submit"]');
-  button.disabled = true;
-  button.textContent = 'Submitting...';
-  message.textContent = 'Please wait...';
+  const text =
+    "MTTA WEBSITE TRAVEL ENQUIRY\n\n" +
+    "Name: " + name + "\n" +
+    "Mobile: " + phone + "\n" +
+    "Destination: " + destination + "\n" +
+    "Travel Date: " + (date || "Not specified") + "\n" +
+    "Message: " + (message || "Not specified");
 
-  try {
-    const response = await fetch(
-      SUPABASE_URL + '/rest/v1/mtta_bookings',
-      {
-        method: 'POST',
-        headers: {
-          'apikey': SUPABASE_KEY,
-          'Authorization': 'Bearer ' + SUPABASE_KEY,
-          'Content-Type': 'application/json',
-          'Prefer': 'return=minimal'
-        },
-        body: JSON.stringify(data)
-      }
-    );
+  const whatsappURL =
+    "https://wa.me/916002389420?text=" + encodeURIComponent(text);
 
-    if (!response.ok) {
-      throw new Error(await response.text());
-    }
-
-    message.textContent =
-      'Thank you! Your booking request has been submitted successfully.';
-
-    form.reset();
-    dateInput.min = new Date(
-      Date.now() - new Date().getTimezoneOffset() * 60000
-    ).toISOString().slice(0, 10);
-
-  } catch (error) {
-    console.error('Booking error:', error);
-    message.textContent =
-      'Booking failed. Please contact us on WhatsApp: 6002389420.';
-  } finally {
-    button.disabled = false;
-    button.textContent = 'Submit Booking';
-  }
-});
+  window.open(whatsappURL, "_blank");
+}
