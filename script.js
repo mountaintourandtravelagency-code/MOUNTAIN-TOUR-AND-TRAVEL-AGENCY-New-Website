@@ -2,13 +2,10 @@
 // MTTA SUPABASE CONNECTION
 
 const SUPABASE_URL = "https://mqdfkdgmoefcfcmncdhc.supabase.co";
-
 const SUPABASE_KEY = "sb_publishable_NcZ6EpGFV3DxB3MxobPBFA_eFN9IpUo";
 
-const mttaDB = supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const mttaDB = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
 
 // MOBILE MENU
 
@@ -22,40 +19,15 @@ document.querySelectorAll("#mainNav a").forEach(function(link) {
   });
 });
 
-// GENERATE BOOKING IDS
-
-function generateBookingID() {
-  const now = new Date();
-  const year = now.getFullYear();
-  const month = now.getMonth();
-
-  const startYear = month >= 3 ? year : year - 1;
-  const nextYear = (startYear + 1).toString().slice(-2);
-
-  const financialYear = startYear + "/" + nextYear;
-
-  const storageKey = "mtta_booking_serial_" + financialYear;
-
-  let serial = Number(localStorage.getItem(storageKey) || 0);
-  serial++;
-
-  localStorage.setItem(storageKey, serial);
-
-  return "MTTA-" + financialYear + "/" +
-    String(serial).padStart(3, "0");
-}
-}
-
-function generateConfirmationID() {
-  return "MTTA-C-" + Math.random().toString(36).substring(2, 8).toUpperCase();
-}
 
 // SUPABASE BOOKING SUBMISSION
 
 async function sendBooking(event) {
   event.preventDefault();
 
+  const form = document.querySelector(".trip-form");
   const button = event.submitter;
+
   button.disabled = true;
   button.textContent = "Submitting...";
 
@@ -63,43 +35,35 @@ async function sendBooking(event) {
   const phone = document.getElementById("customerPhone").value.trim();
   const destination = document.getElementById("customerDestination").value.trim();
   const date = document.getElementById("travelDate").value;
-  const message = document.getElementById("customerMessage").value.trim();
-
-  const bookingID = generateBookingID();
-  const confirmationID = generateConfirmationID();
-
-  const booking = {
-    booking_id: bookingID,
-    confirmation_id: confirmationID,
-    customer_name: name,
-    mobile: phone,
-    destination: destination,
-    travel_date: date,
-    status: "Pending"
-  };
 
   try {
-    const { error } = await mttaDB
-      .from("mtta_bookings")
-      .insert([booking]);
+    const { data, error } = await mttaDB.rpc(
+      "create_mtta_booking",
+      {
+        p_customer_name: name,
+        p_mobile: phone,
+        p_destination: destination,
+        p_travel_date: date
+      }
+    );
 
-    if (error) {
-      throw error;
-    }
+    if (error) throw error;
+
+    const booking = data[0];
 
     alert(
       "MTTA BOOKING SUBMITTED SUCCESSFULLY!\n\n" +
-      "Booking ID: " + bookingID + "\n" +
-      "Confirmation ID: " + confirmationID + "\n" +
-      "Status: Pending\n\n" +
-      "Our team will contact you."
+      "Booking ID: " + booking.booking_id + "\n" +
+      "Confirmation ID: " + booking.confirmation_id + "\n" +
+      "Status: " + booking.status + "\n\n" +
+      "Our team will contact you shortly."
     );
 
-    document.querySelector(".trip-form").reset();
+    form.reset();
 
   } catch (error) {
     console.error("MTTA Booking Error:", error);
-    alert("Booking could not be submitted. Please try again or contact MTTA on WhatsApp.");
+    alert("Booking failed. Please try again or contact MTTA on WhatsApp.");
   }
 
   button.disabled = false;
