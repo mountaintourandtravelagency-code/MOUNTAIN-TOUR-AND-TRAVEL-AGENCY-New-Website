@@ -1,12 +1,20 @@
 
-// MTTA MOBILE MENU
+// MTTA SUPABASE CONNECTION
+
+const SUPABASE_URL = "https://mqdfkdgmoefcfcmncdhc.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_NcZ6EpGFV3DxB3MxobPBFA_eFN9IpUo";
+
+const mttaDB = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+// MOBILE MENU
 
 function toggleMenu() {
-  const nav = document.getElementById("mainNav");
-  nav.classList.toggle("open");
+  document.getElementById("mainNav").classList.toggle("open");
 }
-
-// CLOSE MOBILE MENU AFTER CLICK
 
 document.querySelectorAll("#mainNav a").forEach(function(link) {
   link.addEventListener("click", function() {
@@ -14,10 +22,24 @@ document.querySelectorAll("#mainNav a").forEach(function(link) {
   });
 });
 
-// WHATSAPP TRAVEL ENQUIRY
+// GENERATE BOOKING IDS
 
-function sendBooking(event) {
+function generateBookingID() {
+  return "MTTA-" + Date.now().toString().slice(-8);
+}
+
+function generateConfirmationID() {
+  return "MTTA-C-" + Math.random().toString(36).substring(2, 8).toUpperCase();
+}
+
+// SUPABASE BOOKING SUBMISSION
+
+async function sendBooking(event) {
   event.preventDefault();
+
+  const button = event.submitter;
+  button.disabled = true;
+  button.textContent = "Submitting...";
 
   const name = document.getElementById("customerName").value.trim();
   const phone = document.getElementById("customerPhone").value.trim();
@@ -25,16 +47,43 @@ function sendBooking(event) {
   const date = document.getElementById("travelDate").value;
   const message = document.getElementById("customerMessage").value.trim();
 
-  const text =
-    "MTTA WEBSITE TRAVEL ENQUIRY\n\n" +
-    "Name: " + name + "\n" +
-    "Mobile: " + phone + "\n" +
-    "Destination: " + destination + "\n" +
-    "Travel Date: " + (date || "Not specified") + "\n" +
-    "Message: " + (message || "Not specified");
+  const bookingID = generateBookingID();
+  const confirmationID = generateConfirmationID();
 
-  const whatsappURL =
-    "https://wa.me/916002389420?text=" + encodeURIComponent(text);
+  const booking = {
+    booking_id: bookingID,
+    confirmation_id: confirmationID,
+    customer_name: name,
+    mobile: phone,
+    destination: destination,
+    travel_date: date,
+    status: "Pending"
+  };
 
-  window.open(whatsappURL, "_blank");
+  try {
+    const { error } = await mttaDB
+      .from("mtta_bookings")
+      .insert([booking]);
+
+    if (error) {
+      throw error;
+    }
+
+    alert(
+      "MTTA BOOKING SUBMITTED SUCCESSFULLY!\n\n" +
+      "Booking ID: " + bookingID + "\n" +
+      "Confirmation ID: " + confirmationID + "\n" +
+      "Status: Pending\n\n" +
+      "Our team will contact you."
+    );
+
+    document.querySelector(".trip-form").reset();
+
+  } catch (error) {
+    console.error("MTTA Booking Error:", error);
+    alert("Booking could not be submitted. Please try again or contact MTTA on WhatsApp.");
+  }
+
+  button.disabled = false;
+  button.textContent = "Send Enquiry on WhatsApp";
 }
