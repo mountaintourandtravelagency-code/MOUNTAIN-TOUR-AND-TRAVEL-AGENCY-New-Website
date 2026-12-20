@@ -25,7 +25,25 @@ document.querySelectorAll("#mainNav a").forEach(function(link) {
 // GENERATE BOOKING IDS
 
 function generateBookingID() {
-  return "MTTA-" + Date.now().toString().slice(-8);
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = now.getMonth();
+
+  const startYear = month >= 3 ? year : year - 1;
+  const nextYear = (startYear + 1).toString().slice(-2);
+
+  const financialYear = startYear + "/" + nextYear;
+
+  const storageKey = "mtta_booking_serial_" + financialYear;
+
+  let serial = Number(localStorage.getItem(storageKey) || 0);
+  serial++;
+
+  localStorage.setItem(storageKey, serial);
+
+  return "MTTA-" + financialYear + "/" +
+    String(serial).padStart(3, "0");
+}
 }
 
 function generateConfirmationID() {
