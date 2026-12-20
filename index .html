@@ -2,97 +2,97 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mountain Tour & Travel Agency | MTTA</title>
-<meta name="description" content="Explore Northeast India and beyond with Mountain Tour & Travel Agency.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mountain Tour & Travel Agency - Premium travel experiences across Northeast India, Bhutan and beyond.">
+  <title>Mountain Tour & Travel Agency | MTTA</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
-<header class="header">
-  <a href="#home" class="logo">MTTA <span>Mountain Tour & Travel Agency</span></a>
-  <button class="menu" id="menuBtn">☰</button>
-  <nav id="nav">
+<header class="site-header">
+  <a href="#home" class="brand">
+    <img src="mtta-logo.png" alt="MTTA Logo" style="width:58px;height:58px;object-fit:contain;">
+    <div class="brand-name">
+      MOUNTAIN TOUR & TRAVEL AGENCY
+      <small>THREE BROTHERS, ONE DREAM – ONE JOURNEY</small>
+    </div>
+  </a>
+
+  <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+  <nav class="nav" id="mainNav">
     <a href="#home">Home</a>
     <a href="#about">About</a>
-    <a href="#destinations">Destinations</a>
     <a href="#services">Services</a>
-    <a href="#booking">Booking</a>
+    <a href="#destinations">Destinations</a>
+    <a href="#packages">Packages</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
 
+<main>
+
 <section class="hero" id="home">
+  <div class="hero-shade"></div>
   <div class="hero-content">
-    <p class="gold">THREE BROTHERS, ONE DREAM – ONE JOURNEY</p>
-    <h1>Discover Beautiful Destinations</h1>
-    <p>Explore Northeast India, Himalayan Mountains and unforgettable travel experiences with MTTA.</p>
-    <a href="#destinations" class="btn">Explore Destinations</a>
-    <a href="https://wa.me/916002389420" class="btn outline">WhatsApp Us</a>
+    <span class="eyebrow">DISCOVER NORTHEAST INDIA WITH MTTA</span>
+    <h1>Your Journey,<br>Our Passion.</h1>
+    <p class="hero-copy">
+      Discover extraordinary destinations, beautiful landscapes
+      and unforgettable travel experiences with Mountain Tour
+      & Travel Agency.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="#packages">Explore Packages</a>
+      <a class="btn btn-outline" href="https://wa.me/916002389420">Book on WhatsApp</a>
+    </div>
   </div>
+  <div class="hero-note">TRAVEL • EXPLORE • EXPERIENCE</div>
+</section>
+
+<section class="trust-strip">
+  <div><strong>Premium Travel</strong><span>Comfort & Experience</span></div>
+  <div><strong>Northeast India</strong><span>Local Destination Expertise</span></div>
+  <div><strong>Complete Solutions</strong><span>One Agency, Every Journey</span></div>
 </section>
 
 <section class="section" id="about">
-  <p class="gold">WELCOME TO MTTA</p>
-  <h2>Your Journey, Our Passion</h2>
-  <p>Mountain Tour & Travel Agency (MTTA) provides customised travel experiences, tour packages, transport arrangements and holiday planning. We help you discover beautiful destinations with comfort and care.</p>
-</section>
+  <div class="intro">
+    <span class="section-label">WELCOME TO MTTA</span>
+    <h2>Travel Beyond Ordinary</h2>
+    <p class="lead">
+      Mountain Tour & Travel Agency offers travel planning,
+      holiday packages and complete travel assistance for
+      individuals, families and groups.
+    </p>
+  </div>
 
-<section class="section light" id="destinations">
-  <p class="gold">EXPLORE THE EAST</p>
-  <h2>Our Popular Destinations</h2>
-  <div class="grid">
-    <article class="place">
-      <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=700" alt="Mountain landscape">
-      <h3>Tawang</h3><a href="#booking">Plan Your Trip →</a>
+  <div class="about-grid">
+    <article class="about-card">
+      <span>01</span>
+      <h3>Our Mission</h3>
+      <p>To make every journey comfortable, memorable and meaningful.</p>
     </article>
-    <article class="place">
-      <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=700" alt="Himalayan mountains">
-      <h3>Bhutan</h3><a href="#booking">Plan Your Trip →</a>
+    <article class="about-card">
+      <span>02</span>
+      <h3>Our Vision</h3>
+      <p>To connect travellers with the beauty and culture of Northeast India.</p>
     </article>
-    <article class="place">
-      <img src="https://images.unsplash.com/photo-1511497584788-876760111969?w=700" alt="Forest landscape">
-      <h3>Kaziranga</h3><a href="#booking">Plan Your Trip →</a>
-    </article>
-    <article class="place">
-      <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=700" alt="Meghalaya landscape">
-      <h3>Meghalaya</h3><a href="#booking">Plan Your Trip →</a>
-    </article>
-    <article class="place">
-      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=700" alt="Mountain peaks">
-      <h3>Manali</h3><a href="#booking">Plan Your Trip →</a>
-    </article>
-    <article class="place">
-      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700" alt="Nature landscape">
-      <h3>Nagaland</h3><a href="#booking">Plan Your Trip →</a>
-    </article>
-    <article class="place">
-      <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=700" alt="Green forest">
-      <h3>Roing</h3><a href="#booking">Plan Your Trip →</a>
-    </article>
-    <article class="place">
-      <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?w=700" alt="Nature and wildlife">
-      <h3>Anini</h3><a href="#booking">Plan Your Trip →</a>
+    <article class="about-card">
+      <span>03</span>
+      <h3>Our Promise</h3>
+      <p>Best comfort, personalised service and unforgettable experiences.</p>
     </article>
   </div>
 </section>
 
-<section class="section" id="services">
-  <p class="gold">WHAT WE OFFER</p>
-  <h2>Our Travel Services</h2>
-  <div class="grid services">
-   
 <section class="section services-section" id="services">
   <div class="intro">
     <span class="section-label">WHAT WE OFFER</span>
     <h2>Our Premium Travel Services</h2>
-    <p class="lead">
-      Complete travel solutions for memorable journeys.
-      Explore the world with Mountain Tour & Travel Agency.
-    </p>
+    <p class="lead">Complete travel solutions for memorable journeys.</p>
   </div>
 
   <div class="service-photo-grid">
@@ -100,8 +100,7 @@
     <article class="service-photo-card">
       <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=85" alt="Honeymoon Package">
       <div class="service-photo-content">
-        <span>01</span>
-        <h3>Honeymoon Package</h3>
+        <span>01</span><h3>Honeymoon Package</h3>
         <p>Romantic escapes and unforgettable moments.</p>
         <a href="https://wa.me/916002389420?text=I%20am%20interested%20in%20Honeymoon%20Package">Enquire Now →</a>
       </div>
@@ -110,8 +109,7 @@
     <article class="service-photo-card">
       <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=85" alt="Flight Tickets">
       <div class="service-photo-content">
-        <span>02</span>
-        <h3>Flight Tickets</h3>
+        <span>02</span><h3>Flight Tickets</h3>
         <p>Convenient flight booking assistance.</p>
         <a href="https://wa.me/916002389420?text=I%20need%20Flight%20Ticket%20assistance">Enquire Now →</a>
       </div>
@@ -120,9 +118,8 @@
     <article class="service-photo-card">
       <img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=900&q=85" alt="Bus Tickets">
       <div class="service-photo-content">
-        <span>03</span>
-        <h3>Bus Tickets</h3>
-        <p>Easy bus ticket booking for your journey.</p>
+        <span>03</span><h3>Bus Tickets</h3>
+        <p>Easy bus ticket booking assistance.</p>
         <a href="https://wa.me/916002389420?text=I%20need%20Bus%20Ticket%20assistance">Enquire Now →</a>
       </div>
     </article>
@@ -130,8 +127,7 @@
     <article class="service-photo-card">
       <img src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=900&q=85" alt="Train Tickets">
       <div class="service-photo-content">
-        <span>04</span>
-        <h3>Train Tickets</h3>
+        <span>04</span><h3>Train Tickets</h3>
         <p>Travel assistance for comfortable rail journeys.</p>
         <a href="https://wa.me/916002389420?text=I%20need%20Train%20Ticket%20assistance">Enquire Now →</a>
       </div>
@@ -140,110 +136,167 @@
     <article class="service-photo-card">
       <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=900&q=85" alt="Corporate Events">
       <div class="service-photo-content">
-        <span>05</span>
-        <h3>Corporate Events</h3>
+        <span>05</span><h3>Corporate Events</h3>
         <p>Professional event and group arrangements.</p>
-        <a href="https://wa.me/916002389420?text=I%20am%20interested%20in%20Corporate%20Events">Enquire Now →</a>
+        <a href="https://wa.me/916002389420?text=Corporate%20Events">Enquire Now →</a>
       </div>
     </article>
 
     <article class="service-photo-card">
       <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=85" alt="Car Rental">
       <div class="service-photo-content">
-        <span>06</span>
-        <h3>Car Rental</h3>
+        <span>06</span><h3>Car Rental</h3>
         <p>Reliable vehicles for local and outstation trips.</p>
-        <a href="https://wa.me/916002389420?text=I%20need%20Car%20Rental%20service">Enquire Now →</a>
+        <a href="https://wa.me/916002389420?text=Car%20Rental">Enquire Now →</a>
       </div>
     </article>
 
     <article class="service-photo-card">
       <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=85" alt="Educational Tours">
       <div class="service-photo-content">
-        <span>07</span>
-        <h3>Educational Tours</h3>
+        <span>07</span><h3>Educational Tours</h3>
         <p>Learning journeys and educational group trips.</p>
-        <a href="https://wa.me/916002389420?text=I%20am%20interested%20in%20Educational%20Tours">Enquire Now →</a>
+        <a href="https://wa.me/916002389420?text=Educational%20Tours">Enquire Now →</a>
       </div>
     </article>
 
     <article class="service-photo-card">
       <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=85" alt="Family Trips">
       <div class="service-photo-content">
-        <span>08</span>
-        <h3>Family Trips</h3>
+        <span>08</span><h3>Family Trips</h3>
         <p>Beautiful holidays and memories with family.</p>
-        <a href="https://wa.me/916002389420?text=I%20am%20interested%20in%20Family%20Trips">Enquire Now →</a>
+        <a href="https://wa.me/916002389420?text=Family%20Trip">Enquire Now →</a>
       </div>
     </article>
 
   </div>
 </section>
 
+<section class="section destinations" id="destinations">
+  <div class="section-heading">
+    <div>
+      <span class="section-label">EXPLORE THE WORLD</span>
+      <h2>Popular Destinations</h2>
+    </div>
+    <p>Discover beautiful places with MTTA.</p>
+  </div>
+
+  <div class="destination-grid">
+    <article class="destination-card dest-tawang">
+      <div><span>ARUNACHAL PRADESH</span><h3>Tawang</h3><p>Mountains, monasteries and adventure.</p><a href="https://wa.me/916002389420?text=Tawang%20Tour">Explore →</a></div>
+    </article>
+
+    <article class="destination-card dest-meghalaya">
+      <div><span>ABODE OF CLOUDS</span><h3>Meghalaya</h3><p>Waterfalls, caves and living root bridges.</p><a href="https://wa.me/916002389420?text=Meghalaya%20Tour">Explore →</a></div>
+    </article>
+
+    <article class="destination-card dest-kaziranga">
+      <div><span>ASSAM</span><h3>Kaziranga</h3><p>Wildlife and unforgettable nature.</p><a href="https://wa.me/916002389420?text=Kaziranga%20Tour">Explore →</a></div>
+    </article>
+
+    <article class="destination-card dest-bhutan">
+      <div><span>HIMALAYAN KINGDOM</span><h3>Bhutan</h3><p>Peaceful valleys and rich culture.</p><a href="https://wa.me/916002389420?text=Bhutan%20Tour">Explore →</a></div>
+    </article>
+
+    <article class="destination-card dest-nagaland">
+      <div><span>NAGALAND</span><h3>Nagaland</h3><p>Culture, mountains and scenic valleys.</p><a href="https://wa.me/916002389420?text=Nagaland%20Tour">Explore →</a></div>
+    </article>
+
+    <article class="destination-card dest-manali">
+      <div><span>HIMACHAL PRADESH</span><h3>Manali</h3><p>Snow mountains and adventure holidays.</p><a href="https://wa.me/916002389420?text=Manali%20Tour">Explore →</a></div>
+    </article>
   </div>
 </section>
 
-<section class="booking-section" id="booking">
-  <div>
-    <p class="gold">START YOUR JOURNEY</p>
-    <h2>Customer Booking Form</h2>
-    <p>Submit your travel details. Our team will contact you shortly.</p>
+<section class="section" id="packages">
+  <div class="intro">
+    <span class="section-label">TRAVEL WITH MTTA</span>
+    <h2>Featured Tour Packages</h2>
+    <p class="lead">Choose your next adventure. Contact us for itinerary and customised quotation.</p>
   </div>
 
-  <form id="bookingForm">
-    <label>Customer Name</label>
-    <input name="customer_name" type="text" required placeholder="Enter your name">
+  <div class="about-grid">
+    <article class="about-card">
+      <span>ARUNACHAL PRADESH</span>
+      <h3>Tawang Discovery</h3>
+      <p>Explore Sela Pass, Tawang Monastery and the beauty of the Himalayas.</p>
+      <a href="https://wa.me/916002389420?text=I%20want%20Tawang%20package">Enquire Now →</a>
+    </article>
 
-    <label>Mobile Number</label>
-    <input name="mobile" type="tel" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number">
+    <article class="about-card">
+      <span>MEGHALAYA</span>
+      <h3>Meghalaya Explorer</h3>
+      <p>Experience Shillong, Cherrapunji, Dawki and beautiful waterfalls.</p>
+      <a href="https://wa.me/916002389420?text=I%20want%20Meghalaya%20package">Enquire Now →</a>
+    </article>
 
-    <label>Email</label>
-    <input name="email" type="email" placeholder="Enter your email">
+    <article class="about-card">
+      <span>ASSAM</span>
+      <h3>Kaziranga Getaway</h3>
+      <p>Discover wildlife, nature and the iconic Kaziranga National Park.</p>
+      <a href="https://wa.me/916002389420?text=I%20want%20Kaziranga%20package">Enquire Now →</a>
+    </article>
+  </div>
+</section>
 
-    <label>Destination</label>
-    <select name="destination" required>
-      <option value="">Select Destination</option>
-      <option>Tawang</option>
-      <option>Bhutan</option>
-      <option>Kaziranga</option>
-      <option>Meghalaya</option>
-      <option>Arunachal Pradesh</option>
-      <option>Manali</option>
-      <option>Nagaland</option>
-      <option>Roing</option>
-      <option>Namsai</option>
-      <option>Anini</option>
-      <option>Other</option>
-    </select>
+<section class="partner-band">
+  <div>
+    <span class="section-label">GROW WITH MTTA</span>
+    <h2>Become Our Travel Partner</h2>
+    <p>We welcome travel agents, hotels, transport providers and tour operators to collaborate with MTTA.</p>
+  </div>
+  <a class="btn btn-gold" href="https://wa.me/916002389420?text=I%20am%20interested%20in%20MTTA%20Partnership">Partner With Us</a>
+</section>
 
-    <label>Travel Date</label>
-    <input name="travel_date" type="date" required>
+<section class="section contact" id="contact">
+  <div class="contact-copy">
+    <span class="section-label">GET IN TOUCH</span>
+    <h2>Let's Plan Your Journey</h2>
+    <p><strong>Mountain Tour & Travel Agency (MTTA)</strong></p>
+    <p>Founder & Managing Director: KHIROD MOHAN</p>
+    <p>Office: Charaideo, Assam, India</p>
+    <p>Phone: 9954706995</p>
+    <p>WhatsApp Booking: +91 60023 89420</p>
+    <p>Email: mountaintourandtravelagency@gmail.com</p>
+    <a class="btn btn-gold" href="https://wa.me/916002389420">Chat on WhatsApp</a>
+  </div>
 
-    <label>Number of Guests</label>
-    <input name="guests" type="number" min="1" value="1" required>
-
-    <button type="submit" class="btn submit">Submit Booking</button>
-    <p id="bookingMessage" role="status"></p>
+  <form class="trip-form" onsubmit="sendBooking(event)">
+    <h3>Travel Enquiry</h3>
+    <label>Your Name
+      <input type="text" id="customerName" placeholder="Enter your name" required>
+    </label>
+    <label>Mobile Number
+      <input type="tel" id="customerPhone" placeholder="Enter mobile number" required>
+    </label>
+    <label>Destination
+      <input type="text" id="customerDestination" placeholder="Where do you want to go?" required>
+    </label>
+    <label>Travel Date
+      <input type="date" id="travelDate">
+    </label>
+    <label>Message
+      <textarea id="customerMessage" rows="4" placeholder="Tell us about your trip"></textarea>
+    </label>
+    <button class="btn btn-gold" type="submit">Send Enquiry on WhatsApp</button>
+    <small>Your enquiry will open in WhatsApp for submission.</small>
   </form>
 </section>
 
-<section class="contact" id="contact">
-  <p class="gold">CONTACT MTTA</p>
-  <h2>Let's Plan Your Next Journey</h2>
-  <p>Mountain Tour & Travel Agency</p>
-  <div class="contact-buttons">
-    <a class="btn" href="tel:+919954706995">☎ Call Now: 9954706995</a>
-    <a class="btn whatsapp" href="https://wa.me/916002389420">WhatsApp: 6002389420</a>
-  </div>
-</section>
+</main>
 
 <footer>
-  <h3>Mountain Tour & Travel Agency (MTTA)</h3>
-  <p>Three Brothers, One Dream – One Journey</p>
-  <p>Call: +91 9954706995 | WhatsApp: +91 6002389420</p>
-  <small>© <span id="year"></span> MTTA. All Rights Reserved.</small>
+  <div>
+    <strong>MOUNTAIN TOUR & TRAVEL AGENCY</strong>
+    <p>Three Brothers, One Dream – One Journey</p>
+  </div>
+  <div>© 2026 MTTA. All Rights Reserved.</div>
+  <small>Your Journey, Our Passion.</small>
 </footer>
 
+<a class="floating-whatsapp" href="https://wa.me/916002389420" target="_blank" rel="noopener">WhatsApp Us</a>
+
 <script src="script.js"></script>
+
 </body>
 </html>
