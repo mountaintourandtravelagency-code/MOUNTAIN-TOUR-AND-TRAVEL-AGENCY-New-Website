@@ -802,3 +802,109 @@ footer small {
     height: 320px;
   }
 }
+
+/* MTTA PREMIUM SERVICE PHOTO CARDS */
+
+.services-section {
+  background: linear-gradient(180deg, #0b1912, #07100c);
+}
+
+.service-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  margin-top: 45px;
+}
+
+.service-photo-card {
+  position: relative;
+  min-height: 340px;
+  overflow: hidden;
+  border: 1px solid #b99a55;
+  border-radius: 8px;
+  background: #10251a;
+  transition: .35s ease;
+}
+
+.service-photo-card:hover {
+  transform: translateY(-7px);
+  border-color: #f1d99a;
+  box-shadow: 0 12px 30px #0008;
+}
+
+.service-photo-card img {
+  width: 100%;
+  height: 340px;
+  display: block;
+  object-fit: cover;
+  transition: transform .5s ease;
+}
+
+.service-photo-card:hover img {
+  transform: scale(1.08);
+}
+
+.service-photo-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 22px;
+  color: white;
+  background: linear-gradient(
+    transparent 15%,
+    rgba(3, 13, 8, .45) 48%,
+    rgba(3, 13, 8, .97) 100%
+  );
+}
+
+.service-photo-content span {
+  color: #e5c77f;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.service-photo-content h3 {
+  font: 600 22px "Playfair Display", Georgia, serif;
+  color: #f1d99a;
+  margin: 7px 0;
+}
+
+.service-photo-content p {
+  font-size: 13px;
+  color: #e4e9e3;
+  margin: 0 0 15px;
+}
+
+.service-photo-content a {
+  display: inline-block;
+  width: fit-content;
+  color: #f1d99a;
+  font-size: 12px;
+  font-weight: 700;
+  border-bottom: 1px solid #d6b46a;
+  padding-bottom: 5px;
+}
+
+.service-photo-content a:hover {
+  color: white;
+}
+
+@media(max-width: 900px) {
+  .service-photo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 500px) {
+  .service-photo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-photo-card,
+  .service-photo-card img {
+    min-height: 320px;
+    height: 320px;
+  }
+}
