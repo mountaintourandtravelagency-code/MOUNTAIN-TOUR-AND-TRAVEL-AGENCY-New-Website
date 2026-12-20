@@ -1,13 +1,19 @@
 
+// =====================================
 // MTTA SUPABASE CONNECTION
+// =====================================
 
 const SUPABASE_URL = "https://mqdfkdgmoefcfcmncdhc.supabase.co";
-const SUPABASE_KEY = "sb_publishable_NcZ6EpGFV3DxB3MxobPBFA_eFN9IpUo";
+const SUPABASE_KEY = "YOUR_EXISTING_SUPABASE_PUBLISHABLE_KEY";
 
 const mttaDB = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+const MTTA_WHATSAPP = "916002389420";
 
+
+// =====================================
 // MOBILE MENU
+// =====================================
 
 function toggleMenu() {
   document.getElementById("mainNav").classList.toggle("open");
@@ -20,7 +26,9 @@ document.querySelectorAll("#mainNav a").forEach(function(link) {
 });
 
 
-// SUPABASE BOOKING SUBMISSION
+// =====================================
+// MTTA BOOKING + WHATSAPP ENQUIRY
+// =====================================
 
 async function sendBooking(event) {
   event.preventDefault();
@@ -28,15 +36,21 @@ async function sendBooking(event) {
   const form = document.querySelector(".trip-form");
   const button = event.submitter;
 
-  button.disabled = true;
-  button.textContent = "Submitting...";
+  if (button) {
+    button.disabled = true;
+    button.textContent = "Submitting...";
+  }
 
   const name = document.getElementById("customerName").value.trim();
   const phone = document.getElementById("customerPhone").value.trim();
   const destination = document.getElementById("customerDestination").value.trim();
   const date = document.getElementById("travelDate").value;
+  const message = document.getElementById("customerMessage")?.value.trim() || "";
+  const guests = Number(document.getElementById("travellers")?.value || 1);
 
   try {
+    // STEP 1: SAVE BOOKING IN SUPABASE
+
     const { data, error } = await mttaDB.rpc(
       "create_mtta_booking",
       {
@@ -48,24 +62,57 @@ async function sendBooking(event) {
     );
 
     if (error) throw error;
+    if (!data || !data.length) throw new Error("Booking response is empty");
 
     const booking = data[0];
 
-    alert(
-      "MTTA BOOKING SUBMITTED SUCCESSFULLY!\n\n" +
+    // STEP 2: GENERATE GLOBAL WHATSAPP ENQUIRY SERIAL
+
+    const { data: serial, error: serialError } = await mttaDB.rpc(
+      "get_next_mtta_enquiry_serial"
+    );
+
+    if (serialError) throw serialError;
+
+    // STEP 3: OPEN WHATSAPP WITH ENQUIRY
+
+    const whatsappMessage =
+      "NEW TRAVEL ENQUIRY — MTTA\n\n" +
+      "Serial No: " + serial + "\n" +
       "Booking ID: " + booking.booking_id + "\n" +
       "Confirmation ID: " + booking.confirmation_id + "\n" +
-      "Status: " + booking.status + "\n\n" +
-      "Our team will contact you shortly."
+      "Name: " + name + "\n" +
+      "Mobile: " + phone + "\n" +
+      "Destination: " + destination + "\n" +
+      "Travel Date: " + date + "\n" +
+      "Travellers: " + guests + "\n" +
+      "Message: " + message;
+
+    alert(
+      "MTTA BOOKING SAVED SUCCESSFULLY!\n\n" +
+      "Booking ID: " + booking.booking_id + "\n" +
+      "WhatsApp Enquiry Serial: " + serial
     );
 
     form.reset();
 
+    const whatsappURL =
+      "https://wa.me/" + MTTA_WHATSAPP +
+      "?text=" + encodeURIComponent(whatsappMessage);
+
+    window.location.href = whatsappURL;
+
   } catch (error) {
     console.error("MTTA Booking Error:", error);
-    alert("Booking failed. Please try again or contact MTTA on WhatsApp.");
+
+    alert(
+      "Booking could not be completed.\n\n" +
+      "Please try again or contact MTTA on WhatsApp."
+    );
   }
 
-  button.disabled = false;
-  button.textContent = "Send Enquiry on WhatsApp";
+  if (button) {
+    button.disabled = false;
+    button.textContent = "Submit Booking";
+  }
 }
