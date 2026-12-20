@@ -4,7 +4,7 @@
 // =====================================
 
 const SUPABASE_URL = "https://mqdfkdgmoefcfcmncdhc.supabase.co";
-const SUPABASE_KEY = "YOUR_EXISTING_SUPABASE_PUBLISHABLE_KEY";
+const SUPABASE_KEY = "sb_publishable_NcZ6EpGFV3DxB3MxobPBFA_eFN9IpUo";
 
 const mttaDB = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
